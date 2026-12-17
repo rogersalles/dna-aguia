@@ -129,7 +129,7 @@ function rs(n){return 'R$ '+fi(n);}
 function cor(p){return p>=1?'var(--g)':p>=0.7?'var(--y)':p>=0.4?'var(--o)':'var(--r)';}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function tit(s){return String(s||'').toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase();}).replace(/\sD([aeo]s?)\s/g,' d$1 ');}
-function curto(n){var p=tit(n).split(/\s+/).filter(function(w){return !/^d[aeo]s?$/i.test(w);});return p.length>1?p[0]+' '+p[p.length-1]:p.join(' ');}
+function curto(n){var p=tit(n).split(/\s+/);if(p.length<2)return p.join(' ');if(/^d[aeo]s?$/i.test(p[1])&&p[2])return p[0]+' '+p[1]+' '+p[2];return p[0]+' '+p[1];}
 function limpa(n){return tit(String(n||'').replace(/MOTOLIDER|RECREIO MOTOS/i,'').replace(/^\s*-\s*/,'').trim());}
 function lbl(m){var r='';MS.forEach(function(x){if(x[0]===m)r=x[1];});return r;}
 
